@@ -1,0 +1,28 @@
+baseURL = "https://Diva3031.github.io/"
+languageCode = "zh-CN"
+title = "我的个人博客"
+theme = "PaperMod"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+mainSections = ["posts"]
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = "Diva3031"
+  description = "我的个人博客"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  ShowToc = true
+  TocOpen = false
