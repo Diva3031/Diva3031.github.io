@@ -1,0 +1,31 @@
+media:
+  input: static/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: summary
+        label: 摘要
+        type: string
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve:
+            - hugo-shortcodes
