@@ -1,0 +1,464 @@
+:root {
+  --anime-bg-0: #05050f;
+  --anime-bg-1: #0b0b24;
+  --anime-ink: #ecebff;
+  --anime-muted: #a8a6d8;
+  --anime-cyan: #7ef9ff;
+  --anime-pink: #ff8ad8;
+  --anime-violet: #8b6cff;
+  --anime-line: rgba(126, 249, 255, .18);
+  --anime-wallpaper: none;
+}
+
+html {
+  background: var(--anime-bg-0);
+  color-scheme: dark;
+}
+
+body {
+  background: transparent !important;
+  color: var(--anime-ink) !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 动态壁纸层 ===== */
+#anime-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124, 92, 255, .28), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(126, 249, 255, .18), transparent 38%),
+    radial-gradient(circle at 55% 85%, rgba(255, 138, 216, .18), transparent 45%),
+    linear-gradient(135deg, var(--anime-bg-0), var(--anime-bg-1) 55%, #160b2a);
+}
+
+#anime-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--anime-wallpaper) center / cover no-repeat;
+  opacity: .24;
+  filter: saturate(1.15) contrast(1.05);
+}
+
+#anime-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, .55) 1px, transparent 1px),
+    radial-gradient(rgba(126, 249, 255, .35) 1px, transparent 1px);
+  background-size: 90px 90px, 130px 130px;
+  background-position: 0 0, 45px 60px;
+  opacity: .25;
+  animation: starDrift 60s linear infinite;
+}
+
+.aurora {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .34;
+  mix-blend-mode: screen;
+  animation: auroraFloat 18s ease-in-out infinite alternate;
+}
+
+.aurora-a {
+  top: -20vmax;
+  left: -15vmax;
+  background: #6d4dff;
+}
+
+.aurora-b {
+  top: 20vh;
+  right: -20vmax;
+  background: #16d9ff;
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
+
+.aurora-c {
+  bottom: -25vmax;
+  left: 25vw;
+  background: #ff5fbf;
+  animation-duration: 26s;
+  animation-delay: -8s;
+}
+
+#sakura-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes auroraFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -4vh, 0) scale(1.12); }
+  100% { transform: translate3d(-4vw, 6vh, 0) scale(.95); }
+}
+
+@keyframes starDrift {
+  to { background-position: 90px 90px, 175px 125px; }
+}
+
+/* ===== 玻璃主体 ===== */
+.main {
+  position: relative;
+  margin-top: 1.5rem !important;
+  padding: 1.6rem clamp(1rem, 4vw, 2.4rem) 2.4rem !important;
+  border: 1px solid var(--anime-line);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(14, 16, 42, .76), rgba(8, 10, 26, .58)) !important;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, .42),
+    0 0 70px rgba(124, 92, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .06);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(12px);
+}
+
+.logo a,
+.logo a:hover {
+  color: transparent !important;
+  background: linear-gradient(90deg, var(--anime-cyan), var(--anime-pink), var(--anime-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.menu a {
+  color: var(--anime-muted) !important;
+  transition: color .2s ease, text-shadow .2s ease;
+}
+
+.menu a:hover {
+  color: var(--anime-cyan) !important;
+  text-shadow: 0 0 12px rgba(126, 249, 255, .7);
+}
+
+/* ===== 文章卡片 ===== */
+.post-entry,
+.first-entry {
+  border: 1px solid rgba(126, 249, 255, .14) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg, rgba(18, 20, 52, .62), rgba(10, 12, 30, .38)) !important;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.post-entry:hover,
+.first-entry:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 138, 216, .45) !important;
+  box-shadow:
+    0 16px 50px rgba(0, 0, 0, .35),
+    0 0 34px rgba(255, 138, 216, .16);
+}
+
+.entry-title,
+.post-title {
+  color: #fff !important;
+}
+
+.post-content {
+  color: #dedcff;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  color: #fff;
+}
+
+.post-content h2 {
+  position: relative;
+  padding-bottom: .35rem;
+}
+
+.post-content h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--anime-cyan), var(--anime-pink));
+  box-shadow: 0 0 14px rgba(126, 249, 255, .6);
+}
+
+.post-content blockquote {
+  border-left: 3px solid var(--anime-pink);
+  background: rgba(255, 138, 216, .08);
+  border-radius: 0 14px 14px 0;
+  padding: .8rem 1rem;
+}
+
+.post-content img {
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .38);
+}
+
+.post-content pre {
+  border: 1px solid rgba(126, 249, 255, .14);
+  border-radius: 16px;
+  background: rgba(4, 6, 18, .72) !important;
+}
+
+.post-content code {
+  border-radius: 6px;
+}
+
+a {
+  color: var(--anime-cyan);
+}
+
+a:hover {
+  color: var(--anime-pink);
+}
+
+::selection {
+  background: rgba(255, 138, 216, .35);
+  color: #fff;
+}
+
+/* ===== 滚动出现 ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 光标光晕 ===== */
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9997;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .55;
+  background: radial-gradient(circle, rgba(126, 249, 255, .16), rgba(255, 138, 216, .08) 38%, transparent 70%);
+  mix-blend-mode: screen;
+  transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+}
+
+@media (pointer: coarse) {
+  .cursor-glow { display: none; }
+}
+
+/* ===== 音乐播放器 ===== */
+.music-player {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(370px, calc(100vw - 24px));
+  padding: 12px 14px;
+  color: #fff;
+  border: 1px solid rgba(126, 249, 255, .28);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(15, 18, 45, .88), rgba(8, 10, 25, .82));
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, .45),
+    0 0 30px rgba(124, 92, 255, .18);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.music-cover {
+  position: relative;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+  background: conic-gradient(from 0deg, #7ef9ff, #8b6cff, #ff8ad8, #7ef9ff);
+  box-shadow:
+    0 0 24px rgba(126, 249, 255, .35),
+    inset 0 0 18px rgba(255, 255, 255, .25);
+}
+
+.music-cover::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(8, 10, 25, .75);
+}
+
+.music-cover span {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 10px rgba(255, 255, 255, .8);
+}
+
+.music-player.is-playing .music-cover {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.music-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.22;
+}
+
+.music-meta strong {
+  font-size: .92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-meta span {
+  font-size: .72rem;
+  color: var(--anime-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(126, 249, 255, .22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.08);
+  background: rgba(126, 249, 255, .18);
+  box-shadow: 0 0 14px rgba(126, 249, 255, .35);
+}
+
+.music-progress {
+  height: 6px;
+  margin: 9px 0 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .12);
+}
+
+.music-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--anime-cyan), var(--anime-pink));
+  box-shadow: 0 0 12px rgba(255, 138, 216, .55);
+  transition: width .2s linear;
+}
+
+.music-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .7rem;
+  color: var(--anime-muted);
+}
+
+.music-bottom input[type="range"] {
+  width: 72px;
+  accent-color: var(--anime-pink);
+}
+
+/* ===== 手机适配 ===== */
+@media (max-width: 700px) {
+  .main {
+    margin: 1rem .75rem !important;
+    padding: 1.2rem 1rem 1.8rem !important;
+    border-radius: 20px;
+  }
+
+  .music-player {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    padding: 10px;
+  }
+
+  .music-cover {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .music-bottom input[type="range"] {
+    width: 56px;
+  }
+
+  body {
+    padding-bottom: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  #anime-bg::after,
+  .music-player.is-playing .music-cover {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
