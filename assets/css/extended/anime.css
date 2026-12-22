@@ -462,3 +462,13 @@ a:hover {
     transition: none;
   }
 }
+/* ===== 修复：让正文和页脚显示在动态背景上方 ===== */
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  z-index: 2;
+}
