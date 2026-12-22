@@ -1,0 +1,35 @@
+<div id="anime-bg" aria-hidden="true">
+  <div class="aurora aurora-a"></div>
+  <div class="aurora aurora-b"></div>
+  <div class="aurora aurora-c"></div>
+  <canvas id="sakura-canvas"></canvas>
+</div>
+
+<div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+<div class="music-player" id="music-player" aria-label="音乐播放器">
+  <div class="music-cover"><span>♪</span></div>
+  <div class="music-body">
+    <div class="music-top">
+      <div class="music-meta">
+        <strong id="music-title">星夜电台</strong>
+        <span id="music-artist">点击播放</span>
+      </div>
+      <button class="music-btn" id="music-toggle" type="button" aria-label="播放">▶</button>
+      <button class="music-btn" id="music-next" type="button" aria-label="下一首">⏭</button>
+    </div>
+
+    <div class="music-progress">
+      <div class="music-progress-bar" id="music-progress-bar"></div>
+    </div>
+
+    <div class="music-bottom">
+      <span id="music-time">00:00</span>
+      <input id="music-volume" type="range" min="0" max="100" value="55" aria-label="音量">
+    </div>
+  </div>
+</div>
+
+<audio id="music-audio" preload="metadata"></audio>
+
+<script src="{{ "js/anime.js" | relURL }}" defer></script>
